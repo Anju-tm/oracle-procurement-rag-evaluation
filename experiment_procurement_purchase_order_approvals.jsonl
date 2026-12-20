@@ -1,0 +1,12 @@
+{
+    "experiment": "procurement_purchase_order_approvals_k3",
+    "retriever_k": 3,
+    "number_of_test_cases": 20,
+    "evaluation_scope": "Oracle Fusion Procurement purchase order approval rules and routing",
+    "metrics": {
+        "answer_relevancy": 1.0,
+        "faithfulness": 0.925,
+        "context_relevancy": 0.6425955657660423,
+        "correctness": 0.6899481104185017
+    }
+}
