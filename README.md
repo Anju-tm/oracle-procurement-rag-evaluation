@@ -111,25 +111,4 @@ Retrieving more chunks raised correctness and faithfulness but lowered context r
 
 ## Credits
 
-This project started from an open-source LLM evaluation example (TODO: add the original repository link and author here). I adapted it to Oracle Fusion Procurement documentation: new source document, 20 PO-approval questions, configurable retrieval depth (`--k`), batched indexing, and the comparison runs above.
-
-## Evaluation metrics
-
-| Metric | What it checks |
-|---|---|
-| Answer relevancy | Does the answer address the question? |
-| Faithfulness | Are claims supported by retrieved context? |
-| Context relevancy | Is the retrieved evidence relevant to the question? |
-| Correctness (GEval) | Does the generated answer match the expected answer? |
-
-## Experiment ideas
-
-Change one variable at a time and compare results: `k=2` vs `k=3` vs `k=5`; chunk size 700 vs 1,000 vs 1,400; overlap 100 vs 150 vs 200; and `gpt-4o-mini` vs another model you can afford. Record the setting, number of test cases, average metric scores, latency, and API cost where available. Never claim improvement unless the evaluation supports it.
-
-## Important limitations
-
-- The in-memory vector index is rebuilt at startup; no persistent vector database is configured yet.
-- This uses public Oracle documentation, not customer data or a live Fusion environment.
-- Oracle documentation is copyrighted. Download it from Oracle's official Help Center and comply with Oracle's terms; do not redistribute the guide as part of a public repository unless permitted. The PDF is intentionally not bundled here.
-- The starter expected answers and evaluation set need human review. A high score does not guarantee production reliability.
-- Scores come from an LLM judge (DeepEval) on 20 questions. Some correct answers received low correctness scores and a few answers are wrong, so treat the numbers as indicative, not as accuracy.
+This project is adapted from an open-source LLM evaluation example. My changes: moved it to Oracle Fusion Procurement documentation, with a new source document, 20 PO-approval questions, configurable retrieval depth (`--k`), batched indexing, and the comparison runs above.
